@@ -1,599 +1,319 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <title>Traffic Sign Recognition in Autonomous Driving: Dataset, Benchmark, and Field Experiment</title>
-        
-        <link rel="icon" href="assets_common/icons/ts-1m-circle.png" type="image/x-icon">
-
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
-
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        <script src="./static/js/distill_template.v2.js"></script>
-        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-        <script src="https://d3js.org/d3.v5.min.js"></script>
-        <script src="https://d3js.org/d3-collection.v1.min.js"></script>
-        <script src="https://rawgit.com/nstrayer/slid3r/master/dist/slid3r.js"></script>
-
-        <script defer="" src="./static/js/hider.js"></script>
-        <script src="./static/js/image_interact.js"></script>
-        <script src="./static/js/switch_videos.js"></script>
-
-        <link rel="stylesheet" href="./static/css/style.css">
-        <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/katex.min.css" integrity="sha384-yFRtMMDnQtDRO8rLpMIKrtPCD5jdktao2TV19YiZYWMDkUR5GQZR/NOVTdquEx1j" crossorigin="anonymous">
-        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/katex.min.js" integrity="sha384-9Nhn55MVVN0/4OFx7EE5kpFBPsEMZxKTCnA+4fqDmg12eCTqGi6+BB2LjY8brQxJ" crossorigin="anonymous"></script>
-        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/contrib/auto-render.min.js" integrity="sha384-kWPLUVMOks5AQFrykwIup5lo0m3iMkkHrD0uJ4H5cjeGihAutqP0yW0J6dpFiVkI" crossorigin="anonymous"
-            onload="renderMathInElement(document.body);"></script>
-        <script defer src="./static/js/fontawesome.all.min.js"></script>
-
-        <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>  <!-- jquery -->
-        <script defer src="./static/js/medium-zoom.min.js"></script>
-        <script defer src="./static/js/zoom.js"></script>
-    </head>
-
-    <body>
-        <div class="header-wrapper">
-
-            <div class="header-container", id="header-container">
-                <div class="header-content">
-                <h1 style="font-size:1.9rem; line-height:1.3;">
-                  Traffic Sign Recognition in Autonomous Driving: Dataset, Benchmark, and Field Experiment
-                </h1>
-                <!-- <h1>
-                  Diagnostic Benchmark for Traffic Sign Recognition: TS-1M, Challenge Suites, and Field Validation
-                </h1> -->
-
-                <h2 style="margin:2.2rem 0 1.8rem; display:flex; align-items:center; gap:0.4rem;">
-                  <span class="icon is-small">
-                    <img src="assets_common/icons/ts-1m-circle.png" style="height:1.8em; vertical-align:text-top;">
-                  </span>&nbsp;TS-1M Dataset & Benchmark
-                </h2>
-
-
-                <div class="button-container">
-                    <a href="https://arxiv.org/abs/2603.23034" class="button paper-link" target="_blank">
-                        <span class="icon is-small">
-                            <i class="ai ai-arxiv "  style="height: 1.6em;"></i>
-                        </span><span>arXiv</span>
-                    </a>
-                    <a href="https://arxiv.org/pdf/2603.23034" class="button paper-link" target="_blank">
-                        <span class="icon is-small">
-                            <img src="assets_common/icons/pdf.png" style="height: 1.5em;">
-                        </span><span>PDF Paper</span>
-                    </a>
-                    <a href="https://github.com/guoyangzhao/TS1M-Traffic-Sign" class="button" target="_blank">
-                        <span class="icon is-small">
-                            <img src="assets_common/icons/github.png" style="height: 1.5em;">
-                        </span><span>GitHub</span>
-                    </a>
-                </div>
-
-                <h3>Download TS-1M</h3>
-                <div class="button-container">
-                    
-                    <a href="https://pan.baidu.com/s/1RGk0TLnSgfCjxEGOI-fZXg?pwd=fjsy" class="button" target="_blank">
-                        <span class="icon is-small">
-                            <img src="assets_common/icons/baidu-netdisk.png" style="height: 1.3em;">
-                        </span><span>Baidu Netdisk</span>
-                    </a>
-                    <a href="https://drive.google.com/drive/folders/1dmpK4e47-LO04K4gGyhBFgHF5t15fkus?usp=sharing" class="button" target="_blank">
-                        <span class="icon is-small">
-                            <img src="assets_common/icons/google-drive.png" style="height: 1.3em;">
-                        </span><span>Google Drive</span>
-                    </a>
-                    <a href="https://www.kaggle.com/datasets/guoyangzhao/ts-1m-datset" class="button" target="_blank">
-                        <span class="icon is-small">
-                            <img src="assets_common/icons/Kaggle_logo.png" style="height: 1.3em;">
-                        </span><span>Dataset</span>
-                    </a>
-                </div>
-
-
-                <!-- <div class="download-container">
-                  <h3>Download TS-1M</h3>
-                  <p>
-                    The TS-1M dataset is publicly available for research and academic use.
-                    You can access it through the following platforms:
-                  </p>
-                  <div class="button-container">
-                    <a href="YOUR_BAIDU_LINK" class="button" target="_blank">Baidu Netdisk</a>
-                    <a href="YOUR_GOOGLE_DRIVE_LINK" class="button" target="_blank">Google Drive</a>
-                    <a href="YOUR_KAGGLE_LINK" class="button" target="_blank">Kaggle</a>
-                  </div>
-                </div> -->
-
-
-                </div>
-                <div class="header-image">
-                    <img src="assets/ts1m/ts-1m-cover2.png" alt="Teaser Image" class="teaser-image">
-                </div>
-            </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TS-1M | Traffic Sign Recognition in Autonomous Driving: Dataset, Benchmark, and Field Experiment</title>
+  <meta name="description" content="Explore TS-1M, a traffic sign recognition dataset with 1,267,558 samples including augmentation, 454 categories, 23 models and four challenge suites.">
+  <link rel="canonical" href="https://guoyangzhao.github.io/projects/ts1m/">
+  <meta property="og:title" content="TS-1M | Traffic Sign Recognition in Autonomous Driving">
+  <meta property="og:image" content="https://guoyangzhao.github.io/projects/ts1m/assets/study/road.webp">
+  <link rel="icon" href="assets/study/logo.svg">
+  <link rel="preload" href="viser-client/Inter-VariableFont_slnt,wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/ts1m.css">
+  <script defer src="static/js/study-data.js"></script>
+  <script defer src="static/js/ts1m.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6q-2 0-2 2v16q0 2 2 2h12q2 0 2-2V8l-6-6v6h6M8 12h8m-8 4h6"/></symbol>
+  <symbol id="images" viewBox="0 0 24 24"><rect x="5.5" y="2" width="16.5" height="16.5" rx="2.5"/><path d="M2 6v14q0 2 2 2h14M6 16l5-5 3 3 4-5 4 5"/><circle cx="11" cy="7" r="1.3"/></symbol>
+  <symbol id="sign" viewBox="0 0 24 24"><path d="M12 2v2m0 6v3m0 6v3M3 4h15l4 3-4 3H3zM21 13H6l-4 3 4 3h15z"/></symbol>
+  <symbol id="models" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/study/logo.svg" alt="">TS-1M</a>
+    <nav id="nav" aria-label="Project">
+      <a href="#introduction" aria-current="location">Overview</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#models-section">Models</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#real">Field Study</a>
+      <a href="#contributors">Team</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <a class="btn repo" href="https://github.com/guoyangzhao/TS1M-Traffic-Sign"><i class="fab fa-github" aria-hidden="true"></i> GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="square menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+<main>
+  <section id="introduction" aria-labelledby="title">
+    <div class="hero">
+      <img class="landscape" alt="Illustration of three traffic signs on a mountain road" src="assets/study/road.webp" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="title"><span>TS-1M</span> Traffic Sign Recognition in Autonomous Driving: Dataset, Benchmark, and Field Experiment</h1>
+          <div class="authors">
+            <a href="#contributors">Guoyang Zhao<sup>1,*</sup></a>,
+            <a href="#contributors">Weiqing Qi<sup>1,*</sup></a>,
+            <a href="#contributors">Kai Zhang<sup>1</sup></a>,
+            <a href="#contributors">Chenguang Zhang<sup>2</sup></a>,
+            <a href="#contributors">Zeying Gong<sup>1</sup></a>,
+            <a href="#contributors">Zhihai Bi<sup>1</sup></a>,
+            <a href="#contributors">Kai Chen<sup>1</sup></a>,
+            <a href="#contributors">Benshan Ma<sup>1</sup></a>,
+            <a href="#contributors">Ming Liu<sup>3</sup></a>,
+            <a href="#contributors">Jun Ma<sup>1,4</sup></a>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="#downloads"><svg aria-hidden="true"><use href="#download"/></svg> Download Dataset</a>
+            <a class="btn" title="arXiv preprint (PDF)" href="https://arxiv.org/pdf/2603.23034"><svg aria-hidden="true"><use href="#paper"/></svg> Paper <span>(PDF)</span></a>
+            <a class="btn" href="https://arxiv.org/abs/2603.23034">arXiv <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
-
-
-
-
-        <d-article>
-            <d-contents>
-                <nav>
-                    <h4>Contents</h4>
-                    <div><a href="#introduction">Introduction</a></div>
-                    <div><a href="#dataset">TS-1M Dataset</a></div>
-                    <!-- <div><a href="#taxonomy">Taxonomy</a></div> -->
-                    <div><a href="#benchmakrk">Benchmark</a></div>
-                    <div><a href="#real">Real Validation</a></div>
-                    <div><a href="#contributors">Contributors</a></div>
-                </nav>
-            </d-contents>
-
-
-            <section id="introduction">
-              <div class="wb-section">
-                <div class="wb-kicker"><span class="icon is-small">
-                  <img src="assets/ts1m/intro.png" style="height: 1.6em;" loading="lazy">
-                </span>&nbsp;Introduction</div>
-                  <div class="wb-hr"></div>
-                  <p class="wb-lead">
-                    Traffic signs play a critical role in intelligent transportation systems and autonomous driving, providing essential cues for navigation, safety regulation, and environmental awareness. 
-                    Although numerous recognition models have been proposed, existing benchmarks are typically limited in scale, geographic diversity, and category coverage, making it difficult to evaluate model robustness in real-world scenarios.
-                  </p>
-
-                  <p class="wb-lead">
-                    Current traffic sign datasets often suffer from regional bias, inconsistent labeling standards, and insufficient representation of rare or visually ambiguous signs. 
-                    These limitations restrict the development and fair comparison of modern recognition models, especially for cross-region generalization and long-tail category understanding.
-                  </p>
-
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/teaser.png">
-                  </figure>
-
-                  <p class="wb-lead">
-                    To address these challenges, we introduce <strong>TS-1M</strong>, a large-scale traffic sign dataset and benchmark designed for comprehensive evaluation of modern vision models. 
-                    TS-1M contains over <strong>1 million images across 454 categories</strong>, aggregated and standardized from diverse sources worldwide. 
-                    Together with a unified evaluation benchmark spanning classical CNNs, self-supervised models, and vision-language models, TS-1M provides a diagnostic testbed for studying robustness, scalability, and generalization in traffic sign recognition.
-                  </p>
-                  <div class="wb-meta" aria-label="VA Models tags">
-                      <span class="wb-chip">Traffic sign recognition</span>
-                      <span class="wb-chip">TS-1M Dataset</span>
-                      <span class="wb-chip">Benchmark analysis</span>
-                      <span class="wb-chip">Real-world validation</span>
-                  </div>
-                
-                <br><br>
-              </div>
-            </section>
-
-
-
-            <section id="dataset">
-              <div class="wb-section">
-                <div class="wb-kicker"><span class="icon is-small">
-                  <img src="assets/ts1m/definition.png" style="height: 1.6em;" loading="lazy">
-                </span>&nbsp;TS-1M Dataset</div>
-                  <div class="wb-hr"></div>
-
-                  <h3>Data Collection & Processing</h3>
-                  <p class="wb-lead">
-                    TS-1M is constructed by consolidating <strong>public traffic sign datasets</strong> and additional web-collected samples into a unified large-scale corpus. 
-                    During dataset construction, heterogeneous category systems are merged into a consistent taxonomy containing <strong>454 classes</strong>. 
-                    The raw data undergoes a multi-stage preprocessing pipeline including label normalization, duplicate removal, resolution filtering, and manual verification to eliminate annotation conflicts across datasets. 
-                    This process results in a standardized dataset with consistent class definitions and reliable annotations suitable for large-scale benchmarking.
-                  </p>
-
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/dataset-bulid.png">
-                  </figure>
-
-
-                  <h3>Release & Statistics</h3>
-                  <p class="wb-lead">
-                    The final TS-1M dataset contains approximately <strong>1.26 million images</strong> distributed across 454 categories, with an official split of about <strong>1.06M training images</strong> and <strong>200K test images</strong>. 
-                    The dataset covers traffic signs from diverse geographic regions and road environments, including urban streets, highways, rural roads, and complex intersections. 
-                    The class distribution follows a realistic long-tail pattern, where common regulatory signs contain thousands of samples while rare or region-specific signs appear only a few hundred times, enabling research on both large-scale recognition and long-tail learning.
-                  </p>
-
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/dataset-statistics.png">
-                  </figure>
-
-
-                  <h3>Challenge-Oriented Evaluation Sets</h3>
-                  <p class="wb-lead">
-                    To support deeper analysis beyond standard classification accuracy, TS-1M provides several challenge-oriented evaluation subsets derived from the test set. 
-                    These include a <strong>Cross-Region</strong> split for evaluating geographic generalization across countries, a <strong>Rare-Class</strong> subset focusing on low-frequency categories, and a <strong>Low-Clarity</strong> subset containing visually degraded samples affected by blur, occlusion, and distance. 
-                    In addition, a <strong>Semantic Description</strong> subset associates traffic signs with textual descriptions of their meaning and regulations, enabling evaluation of vision-language models in traffic sign understanding tasks.
-                  </p>
-
-                  <div class="wb-meta" aria-label="VA Models tags">
-                    <span class="wb-chip">Cross-Region Recognition</span>
-                    <span class="wb-chip">Rare-Class</span>
-                    <span class="wb-chip">Low-Clarity</span>
-                    <span class="wb-chip">Semantic Description</span>
-                  </div>
-
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/dataset-sample.png">
-                  </figure>
-
-                <br><br>
-              </div>
-            </section>
-
-
-
-            <section id="benchmark">
-              <div class="wb-section">
-                <div class="wb-kicker"><span class="icon is-small">
-                  <img src="assets/ts1m/definition.png" style="height: 1.6em;" loading="lazy">
-                </span>&nbsp;Benchmark Analysis</div>
-                  <div class="wb-hr"></div>
-
-                  <h3>Modeling</h3>
-                  <p class="wb-lead">
-                  To provide a comprehensive evaluation on TS-1M, we benchmark a diverse set of representative models spanning multiple paradigms of visual recognition. 
-                  The benchmark includes classical supervised architectures such as CNN and Transformer-based classifiers (e.g., ResNet and Swin Transformer), self-supervised representation learning models including DINO and DINOv2, and modern vision-language models such as CLIP and its fine-tuned variants. 
-                  These models cover different learning paradigms and architectural designs, enabling systematic comparison of supervised learning, self-supervised pretraining, and multimodal representation learning on large-scale traffic sign recognition.
-                  </p>
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/modeling.png">
-                  </figure>
-
-
-                  <h3>Overall Benchmark on TS-1M</h3>
-                  <p class="wb-lead">
-                  On the standard TS-1M test set, vision-language models achieve the best overall performance. 
-                  Among all benchmarked methods, CLIP ranks first with 95.33% Acc.@1, clearly surpassing the best classical model ConvNeXt (94.28%) and also leading in Precision, Recall, and F1-score. 
-                  Among purely visual architectures, modern CNNs such as ConvNeXt, ResNeXt50, and EfficientNetV2 remain strong baselines, while self-supervised models show mixed results, with SimMIM and MoCoV3 providing the most consistent gains.
-                  </p>
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/result-1.png">
-                  </figure>
-
-
-                  <h3>Results of Challenge Task</h3>
-                  <p class="wb-lead">
-                  <strong>Cross-Region Recognition.</strong> 
-                  Under cross-region evaluation on ten regional datasets, CLIP again delivers the strongest generalization with an average accuracy of 95.78%, outperforming the best classical baseline ConvNeXt (93.53%). 
-                  Among visual-only models, ConvNeXt and ResNeXt50 are the most competitive, while SimMIM and MoCoV3 are the best-performing self-supervised methods. 
-                  These results indicate that semantic alignment brings a clear advantage when traffic sign appearance varies across countries and regions.                  
-                  </p>
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/result-2.png">
-                  </figure>
-
-                  <p class="wb-lead">
-                  <strong>Rare-Class Recognition.</strong> 
-                  On long-tailed subsets with fewer than 40 or 50 samples per class, CLIP shows the largest margin over all other methods, reaching 92.91% on Rare&lt;40 and 92.56% on Rare&lt;50. 
-                  Among classical models, ConvNeXt performs best with 87.84% and 88.29%, while SimMIM is the strongest self-supervised model. 
-                  The large performance gap suggests that multimodal semantic priors are particularly beneficial for recognizing rare and underrepresented traffic sign categories.
-                  </p>
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/result-3.png">
-                  </figure>
-
-                  <p class="wb-lead">
-                  <strong>Robustness on Low-Clarity Signs.</strong> 
-                  When evaluated on low-resolution and visually degraded samples, all models show a clear performance drop, confirming that low-clarity recognition remains a challenging problem. 
-                  Even under this setting, CLIP still achieves the best result with 93.13% Acc.@1, followed by BLIP (91.75%) and ConvNeXt (90.88%). 
-                  Compared with reconstruction-based SSL models such as MAE and DINO, stronger CNNs and multimodal models preserve much better robustness under blur, occlusion, and small-scale sign appearance.
-                  </p>
-                  <figure style="width: 60%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/result-4.png">
-                  </figure>
-                                    
-                  <p class="wb-lead">
-                  <strong>Effect of Semantic Enhancement.</strong> 
-                  Semantic descriptions improve performance only when they are consistently incorporated during training. 
-                  For zero-shot inference, adding scenario and rule descriptions brings modest gains, while for models fine-tuned <em>without</em> semantic descriptions, richer prompts at test time can even cause severe degradation due to prompt mismatch. 
-                  In contrast, when trained <em>with</em> semantic descriptions, all VLMs benefit substantially, and LLaVA achieves the best overall result with 96.98% Acc.@1 and 93.37% F1-score, showing the strongest semantic reasoning capability among the evaluated models.
-                  </p>
-
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/result-5.png">
-                  </figure>
-
-                <br><br>
-              </div>
-            </section>
-
-
-            <section id="real">
-              <div class="wb-section">
-                <div class="wb-kicker"><span class="icon is-small">
-                  <img src="assets/ts1m/category.png" style="height: 1.6em;" loading="lazy">
-                </span>&nbsp;Real-world Validation</div>
-                  <div class="wb-hr"></div>
-
-                  <p class="wb-lead">
-                  To examine the practical applicability of TS-1M in real autonomous driving systems, we conduct a real-world validation experiment. 
-                  An autonomous test vehicle equipped with a 128-beam LiDAR and a surround-view camera system collects data along a 1.25 km route containing diverse road structures such as curved roads, intersections, roundabouts, and straight segments. 
-                  While LiDAR is used to construct a high-definition point cloud map, the camera system performs traffic sign perception and recognition using models trained on TS-1M.
-                  </p>
-
-                  <p class="wb-lead">
-                  To enable scene-level semantic reasoning, a TS-1M fine-tuned CLIP model first performs traffic sign recognition, after which the detected sign and surrounding scene description are fed into the LLaVA model to infer driving rules through question-answer reasoning. 
-                  The recognized signs are then registered into the LiDAR map together with their semantic constraints and precise 3D locations, forming a structured semantic traffic sign layer for autonomous driving maps. 
-                  This experiment demonstrates how TS-1M can support real-world applications by bridging traffic sign perception, semantic understanding, and map-level integration.
-                  </p>
-
-                  <figure style="width: 100%; max-width: 1000px; display: block; margin: 24px auto;">
-                    <img src="assets/ts1m/real-world.png">
-                  </figure>
-
-
-                <br><br>
-              </div>
-            </section>
-
-
-
-
-            <section id="contributors">
-              <br><br><br>
-
-              <div class="wb-section">
-                
-                <h2>Contributors</h2>
-
-                <div class="contributors-list">
-
-                  <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/guoyang_zhao.png"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Guoyang Zhao</div>
-                      <div class="contributor-note">Contributor, Dataset, Benchmark</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://guoyangzhao.github.io/" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://scholar.google.com/citations?user=7VX_yCAAAAAJ" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://github.com/guoyangzhao/" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                      <a href="https://www.linkedin.com/in/guoyang-zhao-6742b3226/" target="_blank" aria-label="LinkedIn"> <i class="fab fa-linkedin"></i> </a>
-                    </div>
-                  </div>
-
-
-                   <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/weiqingqi.jpg"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Weiqing Qi</div>
-                      <div class="contributor-note">Contributor, Dataset, Benchmark</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://github.com/weiqingq" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://github.com/weiqingq" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://github.com/weiqingq" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                    </div>
-                  </div>
-
-
-                   <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/kaizhang.jpg"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Kai Zhang</div>
-                      <div class="contributor-note">Contributor, Dataset, Benchmark</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://github.com/Kai0139" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://guoyangzhao.github.io/projects/ts1m/" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://github.com/Kai0139" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                    </div>
-                  </div>
-
-                   <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/chenguang_zhang.jpg"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Chenguang Zhang</div>
-                      <div class="contributor-note">Contributor, Dataset</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://guoyangzhao.github.io/projects/ts1m/" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://guoyangzhao.github.io/projects/ts1m/" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://guoyangzhao.github.io/projects/ts1m/" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                    </div>
-                  </div>
-
-
-
-                  <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/zeying_gong.png"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Zeying Gong</div>
-                      <div class="contributor-note">Contributor, Benchmark</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://zeying-gong.github.io/" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://scholar.google.com/citations?user=ze2Wh9EAAAAJ&hl=en" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://github.com/Zeying-Gong/" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                      <a href="https://cn.linkedin.com/in/zeying-gong/zh-cn" target="_blank" aria-label="LinkedIn"> <i class="fab fa-linkedin"></i> </a>
-                    </div>
-                  </div>
-
-                  
-                  <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/zhihai_bi.jpg"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Zhihai Bi</div>
-                      <div class="contributor-note">Contributor, Benchmark</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://zhihaibi.github.io/" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://scholar.google.com/citations?user=AaadYsQAAAAJ" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://github.com/Zhihaibi" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                    </div>
-                  </div>
-
-
-                  <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/kai_chen.png"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Kai Chen</div>
-                      <div class="contributor-note">Contributor, Benchmark</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://scholar.google.com/citations?user=j0DhCOIAAAAJ&hl=zh-CN" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://scholar.google.com/citations?user=j0DhCOIAAAAJ&hl=zh-CN" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://github.com/kkkkkaiai" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                    </div>
-                  </div>
-
-
-                  <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/benshan_ma.jpg"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Benshan Ma</div>
-                      <div class="contributor-note">Contributor, Benchmark</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://personal.hkust-gz.edu.cn/junma/people-page.html" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://guoyangzhao.github.io/projects/ts1m/" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://guoyangzhao.github.io/projects/ts1m/" target="_blank" aria-label="GitHub"> <i class="fab fa-github"></i> </a>
-                    </div>
-                  </div>
-
-
-                  <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/ming_liu.png"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Ming Liu</div>
-                      <div class="contributor-note">Advisor</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://ram-lab.com/people/" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://scholar.google.com/citations?user=CdV5LfQAAAAJ" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://www.linkedin.com/in/ming-liu-9875a410/" target="_blank" aria-label="LinkedIn"> <i class="fab fa-linkedin"></i> </a>
-                    </div>
-                  </div>
-
-
-                  <!-- Row -->
-                  <div class="contributor-row">
-                    <img class="contributor-photo"
-                        src="assets_common/photos/jun_ma.png"
-                        loading="lazy" width="56" height="56">
-
-                    <div class="contributor-text">
-                      <div class="contributor-name">Jun Ma</div>
-                      <div class="contributor-note">Advisor</div>
-                    </div>
-                    <div class="contributor-links">
-                      <a href="https://personal.hkust-gz.edu.cn/junma/people-page.html" target="_blank" aria-label="Homepage"><i class="fas fa-globe"></i> </a>
-                      <a href="https://scholar.google.com/citations?hl=zh-CN&user=8VepsVAAAAAJ" target="_blank" aria-label="Google Scholar"> <i class="ai ai-google-scholar"></i> </a>
-                      <a href="https://personal.hkust-gz.edu.cn/junma/people-page.html" target="_blank" aria-label="LinkedIn"> <i class="fab fa-linkedin"></i> </a>
-                    </div>
-                  </div>
-
-
-
-                </div>
-                <br>
-              </div>
-              <br><br>
-            </section>
-
-
-
-
-            <section id="related-projects">
-              <div class="wb-section">
-
-                <h2>Related Projects</h2>
-
-                <div class="project-grid">
-
-                  <!-- Project -->
-                  <article class="wb-card project-card">
-                    <div class="project-thumb">
-                      <img src="assets/ts1m/tsclip.png"
-                         loading="lazy">
-                    </div>
-                    <h3 class="project-title">TSCLIP: Robust CLIP Fine-Tuning for Worldwide Cross-Regional Traffic Sign Recognition</h3>
-                    <div class="project-links">
-                      <a href="https://arxiv.org/pdf/2409.15077" target="_blank" class="project-link">
-                        <i class="ai ai-arxiv"></i>
-                      </a>
-                      <a href="https://github.com/guoyangzhao/TSCLIP" target="_blank" class="project-link">
-                        <i class="fas fa-globe"></i>
-                      </a>
-                      <a href="https://github.com/guoyangzhao/TSCLIP" target="_blank" class="project-link">
-                        <img src="assets_common/icons/github.png" class="icon-img" loading="lazy">
-                      </a>
-                      <!-- <a href="https://huggingface.co/spaces/worldbench/WorldLens" target="_blank" class="project-link">
-                        <img src="assets_common/icons/hf.png" class="icon-img" loading="lazy">
-                      </a> -->
-                    </div>
-                  </article>
-
-
-                </div>
-
-              </div><br><br>
-            </section>
-
-
-            <footer class="wb-footer">
-              <br>
-              <div class="wb-footer-content">
-                <p>
-                  This website is licensed under a
-                  <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Creative Commons Attribution-ShareAlike 4.0 International License
-                  </a>
-                </p>
-                <p>
-                  © TS-1M Team 2025-2026. All Rights Reserved
-                </p>
-              </div>
-              <br>
-            </footer>
-
-
-        </d-article>
-
-
-
-
+      </div>
+    </div>
+    <div class="stats wrap">
+      <div><span><svg aria-hidden="true"><use href="#images"/></svg></span><div><strong>1,267,558</strong>Image samples</div></div>
+      <div><span><svg aria-hidden="true"><use href="#sign"/></svg></span><div><strong>454</strong>Sign categories</div></div>
+      <div><span><svg aria-hidden="true"><use href="#models"/></svg></span><div><strong>23</strong>Models evaluated</div></div>
+      <div><span><svg aria-hidden="true"><use href="#target"/></svg></span><div><strong>4</strong>Challenge suites</div></div>
+    </div>
+  </section>
+  <section id="dataset" class="block">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Dataset overview</h2>
+          <p>A stop sign can carry different lettering across countries. Two speed limits can differ by a single digit. For a vehicle to interpret both correctly, its recognition system must learn which visual differences change the instruction.</p>
+          <p>TS-1M brings traffic sign crops from multiple regions into <b>454 manually reviewed categories</b>. We use them to test how recognition changes across regions, on rare signs and at low resolution, and how traffic rules in a prompt affect classification.</p>
+          <p class="small">The 1,267,558 samples include offline augmentation. Each original image and its variants stay in the same split.</p>
+          <div class="splitbar"></div>
+          <div class="row counts"><span>Training <b>1,033,947</b></span><span>Testing <b>233,611</b></span></div>
+        </div>
+        <div class="samples">
+          <div class="row"><h3>Signs across regions</h3>
+            <div class="controls">
+              <button class="square" id="prev-type" aria-label="Previous sign type"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+              <button class="square" id="next-type" aria-label="Next sign type"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            </div>
+          </div>
+          <div id="examples"></div>
+          <div class="row small"><span id="sample-type" aria-live="polite"></span><a href="assets/study/dataset-sample260121.png" data-figure>All examples <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+      </div>
+      <div class="row downloads" id="downloads">
+        <h3>Download TS-1M</h3>
+        <div class="controls">
+          <a class="btn" href="https://drive.google.com/drive/folders/1dmpK4e47-LO04K4gGyhBFgHF5t15fkus?usp=sharing"><img alt="" src="assets_common/icons/google-drive.png">Google Drive <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn" href="https://pan.baidu.com/s/1RGk0TLnSgfCjxEGOI-fZXg?pwd=fjsy"><img alt="" src="assets_common/icons/baidu-netdisk.png">Baidu Netdisk <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn" href="https://www.kaggle.com/datasets/guoyangzhao/ts-1m-datset"><i class="fab fa-kaggle"></i>Kaggle <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+
+      <article class="paper-section" id="coverage">
+        <h3>Category breakdown and geographic coverage</h3>
+        <p>We group signs by the instruction they convey. The taxonomy includes <b>127 guidance</b>, <b>124 warning</b>, <b>111 restriction</b> and <b>91 prohibition</b> categories, plus one other category. Many crops are small enough that a few pixels can distinguish two speed limits.</p>
+        <figure class="plate distribution">
+          <a href="assets/study/dataset1113.png" data-figure aria-label="Enlarge Geographic coverage, category groups and crop resolutions">
+            <img loading="lazy" decoding="async" width="2134" height="561" src="assets/study/dataset1113.png" alt="Geographic coverage, category groups and crop resolutions">
+          </a>
+          <figcaption>The map shows sample counts by region. The middle panel labels restriction signs as “Regulatory”. The histogram groups crops by their original size.</figcaption>
+        </figure>
+      </article>
+      <article class="paper-section" id="collection">
+        <h3>From road scenes to sign crops</h3>
+        <p>We combine published datasets with public collections from government portals and other online sources. The images span urban streets, rural roads and highways in daylight, at night and in adverse weather. We crop each sign using the available annotations, standardize image formats and check the design against its traffic meaning.</p>
+        <figure class="plate workflow">
+          <a href="assets/study/dataset-bulid260123.png" data-figure aria-label="Enlarge Traffic sign collection, cropping, label alignment and augmentation">
+            <img loading="lazy" decoding="async" width="4623" height="1026" src="assets/study/dataset-bulid260123.png" alt="Traffic sign collection, cropping, label alignment and augmentation">
+          </a>
+          <figcaption>A pedestrian crossing appears under several source labels. We merge equivalent labels and retain distinctions in direction, vehicle type and numerical value.</figcaption>
+        </figure>
+        <div class="augmentation">
+          <div>
+            <h4>Offline augmentation</h4>
+            <p>Augmentation expands the collection by about 30%. We constrain geometric changes by category so that an arrow, a number or a line of text retains its meaning.</p>
+          </div>
+          <div class="composition">
+            <span>Share of augmented samples</span>
+            <div class="proportions" aria-hidden="true"></div>
+            <ul>
+              <li><strong>40%</strong> Geometry</li>
+              <li><strong>40%</strong> Color &amp; lighting</li>
+              <li><strong>20%</strong> Blur &amp; noise</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="models-section" class="block ruled">
+    <div class="wrap">
+      <h2>Model architectures</h2>
+      <p class="lead">We compare 23 models on the same 454 categories. The groups reflect how each model learned its representation during pretraining. This lets us compare models that share a backbone but learned from different signals.</p>
+      <div class="with-guide architecture-layout">
+        <figure class="plate architecture">
+          <a href="assets/study/modeling721.png" data-figure aria-label="Enlarge Three pathways from pretraining to traffic sign recognition">
+            <img loading="lazy" decoding="async" width="5650" height="2993" src="assets/study/modeling721.png" alt="Three pathways from pretraining to traffic sign recognition">
+          </a>
+          <figcaption>Each pathway illustrates a representative model. For the standard benchmark, SigLIP2 uses a visual encoder and a 454-way classifier. The separate prompt study uses image–text pairs.</figcaption>
+        </figure>
+        <dl class="guide">
+          <div><dt>Supervised <a href="#supervised" aria-label="Training curves for 11 supervised models">11 models ↓</a></dt>
+            <dd>Networks such as ResNet50 and MambaVision learn from labeled images. We replace the original classifier and fine-tune it with the backbone on TS-1M.</dd></div>
+          <div><dt>Self-supervised <a href="#self-supervised" aria-label="Training curves for 6 self-supervised models">6 models ↓</a></dt>
+            <dd>Models such as MAE and DINOv3 learn from the images themselves. We adapt each encoder and a classification head using labeled sign crops.</dd></div>
+          <div><dt>Vision-language <a href="#vision-language" aria-label="Training curves for 6 vision-language models">6 models ↓</a></dt>
+            <dd>Language provides supervision during pretraining. At test time, CLIP compares image and text features, while Qwen3.5 generates a category name.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section id="benchmark" class="block">
+    <div class="wrap">
+      <div class="row"><h2>Benchmark results</h2><button class="btn" id="export"><svg aria-hidden="true"><use href="#download"/></svg> CSV</button></div>
+      <p class="lead">DINOv3 leads on the full test split at <b>96.68%</b>, followed by SigLIP2 at <b>96.64%</b>. Yet on categories with fewer than 40 test images, CLIP leads DINOv3 by <b>2.81 percentage points</b>. How often a sign appears can change which model performs best.</p>
+      <div class="tabs" role="group" aria-label="Experiment">
+        <button data-test="overall" aria-pressed="true">Overall</button>
+        <button data-test="transfer">Transfer</button>
+        <button data-test="rare40">Rare classes</button>
+        <button data-test="clarity">Low clarity</button>
+        <button data-test="prompts">Semantic prompts</button>
+        <button data-test="cost">Efficiency</button>
+      </div>
+      <div class="panel">
+        <div class="options row"><p id="context" aria-live="polite"></p>
+          <select aria-label="Experiment setting" id="setting" hidden></select>
+        </div>
+        <div class="scroll-note" hidden>Scroll horizontally for more metrics →</div>
+        <div class="scroll" tabindex="0" aria-label="Sortable results">
+          <table aria-label="Benchmark scores"><thead></thead><tbody></tbody></table>
+        </div>
+        <button id="expand" aria-expanded="false"></button>
+      </div>
+      <p class="small" id="metrics"></p>
+
+      <div class="takeaways">
+        <article>
+          <h3>Transfer to new regions</h3>
+          <p>We fine-tune separately for each of ten held-out datasets. DINOv3 leads on TT100K and RTSD, while SigLIP2 leads on TurkeyTS and MTSD. The geographically diverse MTSD yields the lowest accuracy for 16 of the 23 models.</p>
+        </article>
+        <article>
+          <h3>Signs below 30 × 30 pixels</h3>
+          <p>DINOv3 and SigLIP2 differ by only 0.03 points in accuracy on small crops. Giving each category equal weight reveals a larger difference of 1.23 points in macro-recall.</p>
+        </article>
+        <article>
+          <h3>When descriptions help</h3>
+          <p>Adding scenarios and rules only at inference lowers accuracy for all five models tuned on class names. Using those descriptions at both stages gives LLaVA the largest gain, 2.92 points over its class-only baseline.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="analysis" class="block">
+    <div class="wrap">
+      <h2>Model analysis</h2>
+      <p class="lead">Two models can recognize the same sign using different visual cues. The <a href="#embeddings">t-SNE projections</a> show how models group test images, <a href="#grad-cam">Grad-CAM maps</a> show where they respond within each crop, and <a href="#training">training curves</a> trace when they improve during fine-tuning.</p>
+      <article class="paper-section" id="embeddings">
+        <h3>t-SNE embeddings</h3>
+        <p>Each point represents a test image projected into two dimensions. Qwen3.5 shows several compact groups near the edges and more overlap in the center. DINOv3 shows a diffuse pattern despite its leading test accuracy, so cluster separation alone is a poor guide to recognition performance.</p>
+        <figure class="plate projections">
+          <a href="assets/study/vis-tsne1220.png" data-figure aria-label="Enlarge Independent t-SNE projections of test embeddings from twelve models">
+            <img loading="lazy" decoding="async" width="3867" height="1378" src="assets/study/vis-tsne1220.png" alt="Independent t-SNE projections of test embeddings from twelve models">
+          </a>
+          <figcaption>Each panel is fitted independently. A cluster’s position in one panel has no corresponding location in another.</figcaption>
+        </figure>
+      </article>
+      <article class="paper-section" id="grad-cam">
+        <h3>Grad-CAM maps</h3>
+        <p>Compare the first and fourth rows. On the speed-limit sign, MambaVision responds broadly across the lower half, while SigLIP2 responds near the digits and rim. On the pedestrian crossing, the strongest responses shift from the base of the triangle in MambaVision to its sloping edges in SigLIP2.</p>
+        <figure class="plate activation">
+          <a href="assets/study/vis-cam1220.png" data-figure aria-label="Enlarge Grad-CAM maps for five sign crops across eleven models">
+            <img loading="lazy" decoding="async" width="2075" height="887" src="assets/study/vis-cam1220.png" alt="Grad-CAM maps for five sign crops across eleven models">
+          </a>
+          <figcaption>Each row starts with the input crop. Warmer colors indicate stronger spatial responses within a map. These examples illustrate individual predictions.</figcaption>
+        </figure>
+      </article>
+      <article class="paper-section" id="training">
+        <h3>Training curves</h3>
+        <p>For each model, the plots pair training loss with validation Top-1 accuracy. The objectives and scales vary across models. Within a run, the curves show whether a further drop in loss translates into better recognition.</p>
+        <div class="training-layout">
+          <div>
+            <div class="legend"><span>Training loss</span><span>Validation accuracy</span></div>
+            <dl class="guide">
+              <div id="supervised"><dt>Supervised <span>40 epochs</span></dt>
+                <dd><p>MambaVision rises from about 60% validation accuracy at epoch 1 to over 95% by epoch 5. Accuracy changes little after epoch 20.</p></dd></div>
+              <div id="self-supervised"><dt>Self-supervised <span>30 epochs</span></dt>
+                <dd><p>DINOv3 exceeds 98% validation accuracy within ten epochs. MoCoV3 and SimCLR make their largest gains near the learning-rate reduction around epoch 11.</p></dd></div>
+              <div id="vision-language"><dt>Vision-language <span>20 epochs</span></dt>
+                <dd><p>SigLIP2 reaches about 97% by epoch 5. LLaVA continues to improve later, rising from about 92% at epoch 10 to 95% at epoch 20.</p></dd></div>
+            </dl>
+            <p class="small">The <a href="#benchmark">benchmark table</a> reports performance on the separate test split.</p>
+          </div>
+          <figure class="plate curves">
+          <a href="assets/study/supp-curve-1220.png" data-figure aria-label="Enlarge Training loss and validation accuracy for all 23 models">
+            <img loading="lazy" decoding="async" width="2882" height="3211" src="assets/study/supp-curve-1220.png" alt="Training loss and validation accuracy for all 23 models">
+          </a>
+          <figcaption>One run per model. Validation accuracy is plotted by epoch. The loss plots for CLIP, BLIP, BLIP-2 and LLaVA use iterations or processed samples.</figcaption>
+        </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="block ruled" id="real">
+    <div class="wrap">
+      <h2>On-road field study</h2>
+      <p class="lead">We mapped <b>34 traffic signs</b> along a <b>1.4 km</b> campus route that includes bends, roundabouts and intersections. Three 128-beam LiDARs capture the geometry of the route, while eight cameras record the signs and surrounding road scenes.</p>
+      <a href="assets/study/field.webp" data-figure class="map"><img src="assets/study/field.webp" width="2943" height="1396" loading="lazy" alt="Test vehicle, campus route and point cloud with 34 numbered sign locations"><span><i class="fas fa-expand"></i> Enlarge map</span></a>
+      <p class="lead field-note">For each detected sign, SigLIP2 predicts the category and Qwen3.5 generates a rule from the crop and a scene description. Camera–LiDAR registration links both outputs to a 3D position. The sign numbers below correspond to the markers on the map.</p>
+      <div class="row"><h3>Explore the mapped signs</h3>
+        <div class="controls"><button class="square" id="back" aria-label="Previous sign"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+        <select id="sign-choice" aria-label="Mapped sign number"></select>
+        <button class="square" id="forward" aria-label="Next sign"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
+      </div>
+      <div id="record" aria-live="polite"></div>
+      <p class="small">These are model outputs from the case study. The experiment did not measure rule correctness, missed detections, temporal consistency or localization error.</p>
+    </div>
+  </section>
+  <section class="block" id="contributors">
+    <div class="wrap">
+      <h2>Research team</h2>
+      <div class="people">
+        <a href="https://guoyangzhao.github.io/"><img loading="lazy" alt="" src="assets_common/photos/guoyang_zhao.png"><span>Guoyang Zhao<sup>1,*</sup></span></a>
+        <a href="https://github.com/weiqingq"><img loading="lazy" alt="" src="assets_common/photos/weiqingqi.jpg"><span>Weiqing Qi<sup>1,*</sup></span></a>
+        <a href="https://github.com/Kai0139"><img loading="lazy" alt="" src="assets_common/photos/kaizhang.jpg"><span>Kai Zhang<sup>1</sup></span></a>
+        <div><img loading="lazy" alt="" src="assets_common/photos/chenguang_zhang.jpg"><span>Chenguang Zhang<sup>2</sup></span></div>
+        <a href="https://zeying-gong.github.io/"><img loading="lazy" alt="" src="assets_common/photos/zeying_gong.png"><span>Zeying Gong<sup>1</sup></span></a>
+        <a href="https://zhihaibi.github.io/"><img loading="lazy" alt="" src="assets_common/photos/zhihai_bi.jpg"><span>Zhihai Bi<sup>1</sup></span></a>
+        <a href="https://github.com/kkkkkaiai"><img loading="lazy" alt="" src="assets_common/photos/kai_chen.png"><span>Kai Chen<sup>1</sup></span></a>
+        <a href="https://personal.hkust-gz.edu.cn/junma/people-page.html"><img loading="lazy" alt="" src="assets_common/photos/benshan_ma.jpg"><span>Benshan Ma<sup>1</sup></span></a>
+        <a href="https://scholar.google.com/citations?user=CdV5LfQAAAAJ"><img loading="lazy" alt="" src="assets_common/photos/ming_liu.png"><span>Ming Liu<sup>3</sup></span></a>
+        <a href="https://personal.hkust-gz.edu.cn/junma/people-page.html"><img loading="lazy" alt="" src="assets_common/photos/jun_ma.png"><span>Jun Ma<sup>1,4</sup></span></a>
+      </div>
+      <div class="institutions">
+        <div><sup>1</sup> The Hong Kong University of Science and Technology (Guangzhou)</div>
+        <div><sup>2</sup> Lingnan University</div>
+        <div><sup>3</sup> Shenzhen Unity Drive Innovation Technology Co., Ltd.</div>
+        <div><sup>4</sup> The Hong Kong University of Science and Technology</div>
+      </div>
+      <p class="small">* Guoyang Zhao and Weiqing Qi contributed equally.</p>
+    </div>
+  </section>
+  <section class="block" id="citation">
+    <div class="wrap">
+      <div class="row"><h2>Citation</h2><button class="btn" id="copy" aria-live="polite"><i class="far fa-copy"></i> Copy BibTeX</button></div>
+      <p>Cite the <a href="https://arxiv.org/abs/2603.23034">arXiv preprint</a>. Results on this page reflect the revised manuscript and may differ from the preprint.</p>
+      <pre id="bib">@misc{zhao2026ts1m,
+  title = {Traffic Sign Recognition in Autonomous Driving: Dataset, Benchmark, and Field Experiment},
+  author = {Guoyang Zhao and Weiqing Qi and Kai Zhang and Chenguang Zhang and Zeying Gong and Zhihai Bi and Kai Chen and Benshan Ma and Ming Liu and Jun Ma},
+  year = {2026},
+  eprint = {2603.23034},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2603.23034}
+}</pre>
+      <div class="related" id="related-projects"><b>Related work</b> <a href="https://arxiv.org/pdf/2409.15077">TSCLIP: Robust CLIP Fine-Tuning for Worldwide Cross-Regional Traffic Sign Recognition <svg aria-hidden="true"><use href="#arrow"/></svg></a> <a href="https://github.com/guoyangzhao/TSCLIP">Code <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap row"><div>© 2026 TS-1M Team · Website licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="caption"><div class="row"><strong id="caption"></strong><a id="original" target="_blank" rel="noopener">Full size <svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="square" aria-label="Close figure">×</button></div><img alt=""></dialog>
+</body>
+</html>
