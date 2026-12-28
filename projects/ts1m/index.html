@@ -155,7 +155,7 @@
           <a href="assets/study/modeling721.png" data-figure aria-label="Enlarge Three pathways from pretraining to traffic sign recognition">
             <img loading="lazy" decoding="async" width="5650" height="2993" src="assets/study/modeling721.png" alt="Three pathways from pretraining to traffic sign recognition">
           </a>
-          <figcaption>Each pathway illustrates a representative model. For the standard benchmark, SigLIP2 uses a visual encoder and a 454-way classifier. The separate prompt study uses image–text pairs.</figcaption>
+          <figcaption>Each pathway illustrates a representative model. SigLIP2 uses a 454-way visual classifier for the benchmark baseline. With semantic descriptions, it ranks all 454 category texts by their similarity to the image.</figcaption>
         </figure>
         <dl class="guide">
           <div><dt>Supervised <a href="#supervised" aria-label="Training curves for 11 supervised models">11 models ↓</a></dt>
@@ -203,7 +203,7 @@
         </article>
         <article>
           <h3>When descriptions help</h3>
-          <p>Adding scenarios and rules only at inference lowers accuracy for all five models tuned on class names. Using those descriptions at both stages gives LLaVA the largest gain, 2.92 points over its class-only baseline.</p>
+          <p>With the full prompt at inference, all five models score higher when fine-tuned with descriptions. CLIP, BLIP and LLaVA also exceed their main benchmark scores. LLaVA gains the most, at 2.92 percentage points.</p>
         </article>
       </div>
     </div>
@@ -270,7 +270,7 @@
         <button class="square" id="forward" aria-label="Next sign"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
       </div>
       <div id="record" aria-live="polite"></div>
-      <p class="small">These are model outputs from the case study. The experiment did not measure rule correctness, missed detections, temporal consistency or localization error.</p>
+      <p class="small">Each entry shows the sign crop, scene description, predicted category and generated rule for the corresponding map location.</p>
     </div>
   </section>
   <section class="block" id="contributors">

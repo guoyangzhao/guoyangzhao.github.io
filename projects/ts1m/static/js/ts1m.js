@@ -183,9 +183,9 @@ const variants = ['Class name','Class + scenario','Class + rules','Class + both'
 const experiments = {
   overall: {text:'All 23 models use the same 233,611 test samples. DINOv3 leads in accuracy, recall and F1. SigLIP2 has the highest precision.'},
   transfer: {text:'Each target is held out during fine-tuning. Regional targets also exclude other images from the same region. For the global MTSD dataset, we exclude the entire source.',labels:['Weighted avg.',...targets]},
-  rare40: {text:'These nested subsets group categories by their number of test images. CLIP has the highest accuracy and recall at both thresholds. SigLIP2 leads in precision.',choices:['Fewer than 40','Fewer than 50']},
+  rare40: {text:'We run inference separately on two nested subsets defined by the number of test images per class. CLIP has the highest accuracy and recall at both thresholds. SigLIP2 leads in precision.',choices:['Fewer than 40','Fewer than 50']},
   clarity: {text:'Crops measure less than 30 × 30 pixels before resizing. DINOv3 and SigLIP2 differ by 0.03 percentage points in accuracy and 1.23 points in macro-recall.'},
-  prompts: {text:'Adding both descriptions only at inference lowers accuracy for all five models fine-tuned on class names alone. Matching full prompts at both stages gives LLaVA 96.98%.',choices:['Zero-shot','Tuned on class names','Tuned with descriptions'],labels:variants},
+  prompts: {text:'The class-only baseline matches the main benchmark. With the full prompt at both stages, LLaVA reaches 96.98%.',choices:['Zero-shot','Tuned without descriptions','Tuned with descriptions'],labels:variants},
   cost: {text:'MobileNetV3 leads in throughput at 446 FPS. Among the four most accurate models, SigLIP2 is fastest at 295 FPS.',labels:['Parameters (M)','GFLOPs','Hours / epoch','FPS','Accuracy (%)']}
 };
 const setting = $('#setting');
@@ -202,8 +202,8 @@ function changeTest(id) {
   if (id === 'prompts') setting.value = '1';
   $('#metrics').textContent = ({
     cost:'Training uses four A100 GPUs. Throughput measures crop classification on one RTX 5090 and excludes detection, tracking and map registration.',
-    transfer:'Top-1 accuracy (%) by held-out dataset. The average weights each target by its test image count. Pretraining overlap cannot be ruled out.',
-    prompts:'Top-1 accuracy (%) by inference prompt. “Both” adds the scenario and rules. This separate experiment uses image–text pairs for SigLIP2 and five retrieved candidates for Qwen3.5.'
+    transfer:'Top-1 accuracy (%) by held-out dataset. The average weights each target by its test image count.',
+    prompts:'Top-1 accuracy (%) by inference prompt. “Both” adds the scenario and rules. SigLIP2 uses its visual head for the main baseline and scores all 454 texts for descriptive prompts. Qwen3.5 generates the category name directly.'
   })[id] || 'All scores are percentages. Accuracy is Top-1. Precision, recall and F1 are macro-averaged across classes.';
   $('.scroll').scrollLeft = 0;
   updateScores();
